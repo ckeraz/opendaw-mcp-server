@@ -1,0 +1,32 @@
+{
+  "name": "@opendaw/mcp-server",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "main": "./dist/index.js",
+  "bin": {
+    "opendaw-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/index.js --external:ws --external:zod --external:@modelcontextprotocol/sdk",
+    "start": "node dist/index.js",
+    "lint": "eslint \"**/*.ts\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ws": "^8.18.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@opendaw/eslint-config": "^0.0.28",
+    "@opendaw/lib-midi": "^0.0.83",
+    "@opendaw/lib-std": "^0.0.89",
+    "@opendaw/studio-scripting": "^0.0.101",
+    "@opendaw/typescript-config": "^0.0.32",
+    "@types/node": "^26.0.0",
+    "@types/ws": "^8.18.1",
+    "esbuild": "^0.28.2"
+  }
+}
